@@ -1,0 +1,9 @@
+{
+  "name": "Gênesys Marmoraria",
+  "short_name": "Gênesys",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f2f2f0",
+  "theme_color": "#1d1e20",
+  "icons": [{"src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml"}]
+}

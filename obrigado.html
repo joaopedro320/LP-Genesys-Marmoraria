@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- [QH4 SLOT 1] GOOGLE TAG MANAGER (HEAD): cole o script do GTM aqui (igual ao da index). -->
+<!-- [QH4 SLOT 2] VERIFICAÇÕES DE DOMÍNIO: metas de verificação (Meta, Search Console). -->
+<!-- [QH4 SLOT 3] META PIXEL sem GTM: código base do Pixel. -->
+<!-- [QH4 SLOT 4] GTAG GOOGLE ADS / GA4 sem GTM: gtag.js + config. -->
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#1d1e20">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/css/style.css">
+<title>Recebemos seu pedido | Gênesys Marmoraria</title>
+<meta name="description" content="Recebemos seu pedido de orçamento. Estamos abrindo o WhatsApp da Gênesys Marmoraria.">
+<link rel="canonical" href="https://lp.genesysmarmoraria.com.br/obrigado.html">
+</head>
+<body>
+<!-- [QH4 SLOT 5] GTM NOSCRIPT: iframe noscript do GTM logo após o <body>. -->
+<main class="simple">
+  <div class="card">
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="marca" viewBox="0 0 40 40"><path fill="#fe0000" d="M8 28h22l-6 6H2zM14 18h22l-6 6H8zM20 8h18l-6 6H14z"/></symbol></svg>
+<a class="logo" href="/"><svg aria-hidden="true"><use href="#marca"/></svg><span><b>GÊNESYS</b><small>Marmoraria</small></span></a>
+    <h1>Pedido recebido</h1>
+    <p>Estamos abrindo o WhatsApp da Gênesys para você enviar seus dados e continuar o atendimento.</p>
+    <div class="bar" aria-hidden="true"><i></i></div>
+    <a class="btn btn-red" id="go-wa" href="#">Abrir o WhatsApp agora</a>
+  </div>
+</main>
+<script src="/assets/js/tracking.js"></script>
+<script>
+(function(){
+  var msg; try{ msg = sessionStorage.getItem("qh4_wa_msg"); }catch(e){}
+  if(!msg) msg = window.QH4_CONFIG.mensagemObrigado;
+  var link = window.qh4WaLink(msg);
+  var a = document.getElementById("go-wa"); a.href = link;
+  a.addEventListener("click", function(){ window.qh4Track("whatsapp_click", { wa_local: "obrigado" }); });
+  window.qh4Track("thank_you_view", { form_id: "orcamento" });
+  setTimeout(function(){ window.location.href = link; }, 2400);
+})();
+</script>
+<!-- [QH4 SLOT 8] CONVERSÃO DA PÁGINA DE OBRIGADO
+     Se não usar GTM, cole aqui o evento de conversão do Google Ads/Pixel. Exemplo:
+     <script>gtag('event','conversion',{send_to:'AW-XXXXXXXXX/abcDEF123'}); fbq('track','Lead');</script> -->
+<!-- [QH4 SLOT 6] SCRIPTS DE TERCEIROS -->
+<!-- Funil LIA & IVO (QH4) -->
+<script src="https://app-validacao-lp-sapp-validacao-lp.vercel.app/api/t" data-lp="lp-genesys-marmoraria" defer></script>
+</body>
+</html>
