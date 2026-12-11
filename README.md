@@ -13,7 +13,7 @@ favicon.svg
 robots.txt
 sitemap.xml
 site.webmanifest
-vercel.json         Cache longo em /assets e headers básicos
+vercel.json         Cache: HTML, CSS e JS sempre revalidam; imagens com cache de 1 dia
 TRACKING-QH4.md     Onde colar GTM, Pixel e conversões
 assets/css/style.css
 assets/js/tracking.js   [QH4 SLOT 7] WhatsApp, webhook e rótulos de conversão
@@ -26,6 +26,12 @@ assets/img/             Fotos reais do Instagram do cliente, tratadas e renomead
 1. Descompacte o zip e suba a pasta num repositório (ou arraste a pasta em vercel.com/new).
 2. Framework preset: **Other**. Sem build command. Output: raiz.
 3. Depois do deploy, aponte o domínio da LP e atualize os links listados abaixo.
+
+## Cache (importante a cada atualização)
+
+- O `vercel.json` faz o navegador sempre conferir se o HTML, o CSS e o JS mudaram, então uma atualização aparece no próximo F5.
+- Mesmo assim, a cada alteração de CSS ou JS, troque a versão nos links: `style.css?v=20261211-1`, `main.js?v=...`, `tracking.js?v=...` (em index, obrigado e 404). Isso força qualquer navegador ou CDN a baixar o arquivo novo.
+- Se trocar uma foto mantendo o mesmo nome, renomeie o arquivo (ex.: `-v2.jpg`), porque as imagens ficam 1 dia em cache.
 
 ## Pendências antes de publicar
 
