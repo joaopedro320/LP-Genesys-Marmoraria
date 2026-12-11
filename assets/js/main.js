@@ -1,13 +1,11 @@
 (function () {
   var cfg = window.QH4_CONFIG;
 
-  /* Topo sólido ao rolar */
   var top = document.querySelector(".top");
   function onScroll() { if (top) top.classList.toggle("solid", window.scrollY > 40); }
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* Parallax leve no hero */
   var bg = document.querySelector(".hero-bg");
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (bg && !reduce) {
@@ -17,7 +15,35 @@
     }, { passive: true });
   }
 
-  /* Links de WhatsApp */
+  (function () {
+    var hero = document.querySelector(".hero");
+    var slides = document.querySelectorAll(".hs-slide");
+    var bars = document.querySelectorAll(".hs-bars button");
+    var num = document.querySelector(".hs-num"), txt = document.querySelector(".hs-txt");
+    if (!slides.length) return;
+    var cur = 0, timer = null, DUR = 6500;
+    function go(i) {
+      slides[cur].classList.remove("is-on");
+      bars.forEach(function (b, k) { b.classList.remove("is-on"); b.classList.toggle("done", k < i); });
+      cur = (i + slides.length) % slides.length;
+      if (cur === 0) bars.forEach(function (b) { b.classList.remove("done"); });
+      slides[cur].classList.add("is-on");
+      void bars[cur].offsetWidth;
+      bars[cur].classList.add("is-on");
+      txt.style.opacity = 0;
+      setTimeout(function () {
+        num.textContent = "0" + (cur + 1);
+        txt.textContent = bars[cur].getAttribute("aria-label");
+        txt.style.opacity = 1;
+      }, 300);
+      restart();
+    }
+    function restart() { clearTimeout(timer); if (!reduce) timer = setTimeout(function () { go(cur + 1); }, DUR); }
+    bars.forEach(function (b, i) { b.addEventListener("click", function () { if (i !== cur) go(i); }); });
+    document.addEventListener("visibilitychange", function () { if (document.hidden) clearTimeout(timer); else restart(); });
+    restart();
+  })();
+
   document.querySelectorAll("[data-wa]").forEach(function (a) {
     a.href = window.qh4WaLink();
     a.target = "_blank";
@@ -27,7 +53,6 @@
     });
   });
 
-  /* Revelação no scroll */
   var rv = document.querySelectorAll(".rv");
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
@@ -36,7 +61,6 @@
     rv.forEach(function (el) { io.observe(el); });
   } else { rv.forEach(function (el) { el.classList.add("in"); }); }
 
-  /* Acordeão "Conheça a pedra" */
   document.querySelectorAll(".know-item button").forEach(function (b) {
     b.addEventListener("click", function () {
       var it = b.closest(".know-item");
@@ -46,7 +70,6 @@
     });
   });
 
-  /* Galeria: setas e teclado */
   var track = document.querySelector(".track");
   function step(dir) {
     if (!track) return;
@@ -62,7 +85,6 @@
     if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
   });
 
-  /* Formulário de orçamento */
   var form = document.getElementById("orcamento-form");
   if (!form) return;
   var btn = form.querySelector("button[type=submit]");
@@ -117,9 +139,8 @@
   });
 })();
 
-/* Lightbox: toda imagem de conteúdo pode ser expandida */
 (function () {
-  var imgs = Array.prototype.slice.call(document.querySelectorAll("main img"));
+  var imgs = Array.prototype.slice.call(document.querySelectorAll("main img:not(.hs-img)"));
   if (!imgs.length) return;
   var icon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>';
   var lb = document.createElement("div");
