@@ -45,7 +45,7 @@ p{margin:0}
 .top.solid .logo{color:var(--grafite)}
 .logo svg{width:34px;height:34px}
 .logo b{font:800 21px/1 Syne,sans-serif;letter-spacing:.01em;display:block}
-.logo small{display:block;font:500 11px/1.4 Inter,sans-serif;opacity:.75;letter-spacing:.02em}
+.logo small{display:block;font:400 10px/1.6 Inter,sans-serif;opacity:.85;letter-spacing:.34em;text-transform:uppercase}
 .top .btn{min-height:44px;padding:0 18px;font-size:15px}
 .top:not(.solid) .btn-top{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .top.solid .btn-top{background:var(--grafite);color:#fff}
