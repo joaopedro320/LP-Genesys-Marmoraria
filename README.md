@@ -36,7 +36,7 @@ assets/img/             Fotos reais do Instagram do cliente, tratadas e renomead
 ## Pendências antes de publicar
 
 - **Domínio e canonical:** usei `https://lp.genesysmarmoraria.com.br/` como placeholder. Trocar em `index.html` (canonical, og:url, og:image, twitter:image, JSON-LD), `obrigado.html`, `robots.txt` e `sitemap.xml`.
-- **Logo oficial:** o briefing cita o arquivo "Logo branca_Gênesys", mas ele não veio na pasta. A LP usa uma marca provisória (três peças vermelhas empilhadas + "GÊNESYS" em Syne). Substituir pelo SVG/PNG oficial no header, rodapé, obrigado e 404.
+- **Logo oficial:** marca recriada em SVG a partir do logo enviado pelo cliente (quadrado vermelho com faixas brancas cruzadas), usada no header, rodapé, obrigado, 404 e favicon. O texto "GÊNESYS / MARMORARIA" segue em HTML para trocar de cor junto com o header.
 - **GTM / Pixel / Google Ads:** colar nos slots `[QH4 SLOT n]` (ver TRACKING-QH4.md).
 - **Webhook (Apps Script):** está vazio. Sem webhook, o formulário monta a mensagem com todos os campos e manda direto para o WhatsApp pela página de obrigado. Com webhook, envia os dados e abre o WhatsApp com a mensagem padrão "Olá, acabei de preencher o formulário no site. Aguardo mais informações."
 - **Instagram da QH4 no rodapé:** link usado `https://www.instagram.com/qh4growth/`, confirmar.
