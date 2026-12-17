@@ -48,7 +48,7 @@ assets/img/             Fotos reais do Instagram do cliente, tratadas e renomead
 Tudo veio do briefing respondido pelo Flaviano (Google Forms) e do resumo comercial do contrato. Nada foi inventado:
 - WhatsApp do briefing: (24) 99981-0810 (Gabriela, contato principal).
 - Materiais em destaque: quartzitos e lâminas sinterizadas (pedido do cliente).
-- Diferencial do showroom separado da produção (10 km), atendimento com hora marcada, história dos três irmãos, horários, prazo de 20 dias úteis, respostas do FAQ e o tema "conheça a pedra" (assunto que o cliente disse que não pode faltar).
+- Diferencial do showroom separado da produção (10 km), atendimento com hora marcada, história dos três irmãos, horários, prazo de 25 dias úteis, respostas do FAQ e o tema "conheça a pedra" (assunto que o cliente disse que não pode faltar).
 - Fundo claro, paleta da marca (#fe0000, preto, #a6a6a6). Fontes: o cliente não exigiu nenhuma, mas citou Syne entre as que conhece; usei Syne nos títulos e Inter no texto.
 - Avaliações: sem depoimentos escritos no briefing, então a LP só leva o botão para as avaliações reais no Google (link do briefing).
 - Fotos: só as do perfil @genesys.marmoraria. As 3 fotos de @danielmariano.arq e os vídeos de terceiros da pasta não foram usados.
